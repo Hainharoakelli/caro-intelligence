@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#101310" />
+  <title>EXPEDIENTE CR-001 // CARO</title>
+  <style>
+    :root {
+      --bg: #101310;
+      --panel: #171c18;
+      --panel-2: #1d241e;
+      --line: #39443a;
+      --text: #e3e7df;
+      --muted: #9ba69a;
+      --green: #a7b99c;
+      --red: #b85e56;
+      --amber: #c2a56b;
+      --mono: "Courier New", Courier, monospace;
+      --sans: Arial, Helvetica, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background:
+        radial-gradient(ellipse at 50% -20%, rgba(120,145,112,.10), transparent 55%),
+        repeating-linear-gradient(0deg, rgba(255,255,255,.012) 0, rgba(255,255,255,.012) 1px, transparent 1px, transparent 4px),
+        var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      line-height: 1.65;
+    }
+    a { color: inherit; }
+    .shell { width: min(980px, calc(100% - 30px)); margin: 34px auto 70px; }
+    .topbar, .classification, .section-kicker, .meta-label, .stamp, .eyebrow, .footer, .mono { font-family: var(--mono); letter-spacing: .08em; }
+    .topbar {
+      display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+      padding: 11px 14px; border: 1px solid var(--line); background: #151a16;
+      color: var(--muted); font-size: 11px; text-transform: uppercase;
+    }
+    .live-dot { color: #a8bd9c; }
+    .cover {
+      position: relative; overflow: hidden; margin-top: 12px; padding: clamp(25px, 6vw, 58px);
+      border: 1px solid #566151; background: linear-gradient(145deg, rgba(54,68,53,.45), rgba(20,25,21,.96) 55%);
+    }
+    .cover::after {
+      content: "CR"; position: absolute; right: 4%; bottom: -40px; font: bold 190px var(--mono);
+      color: rgba(185,202,175,.035); pointer-events: none;
+    }
+    .cover-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 20px; }
+    .agency { color: var(--green); font: 12px var(--mono); letter-spacing: .18em; text-transform: uppercase; }
+    .stamp {
+      transform: rotate(7deg); border: 2px solid var(--red); color: var(--red); padding: 7px 11px;
+      font-size: 11px; font-weight: bold; text-align: center; line-height: 1.35; text-transform: uppercase;
+    }
+    h1 { max-width: 720px; margin: 48px 0 8px; font: 700 clamp(27px, 5vw, 47px)/1.12 var(--mono); letter-spacing: -.055em; text-transform: uppercase; }
+    .subtitle { color: #b7c1b1; font: 14px var(--mono); }
+    .cover-rule { height: 1px; background: var(--line); margin: 28px 0 20px; }
+    .metadata { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 14px 26px; max-width: 700px; }
+    .meta-label { display: block; color: #829080; font-size: 10px; text-transform: uppercase; }
+    .meta-value { display: block; margin-top: 3px; font: 13px var(--mono); overflow-wrap: anywhere; }
+    .classification { margin-top: 12px; padding: 9px 14px; text-align: center; color: #d0d9ca; border: 1px solid var(--line); background: #202820; font-size: 11px; }
+    .layout { display: grid; grid-template-columns: 225px minmax(0,1fr); gap: 14px; margin-top: 14px; align-items: start; }
+    .sidebar, .content-card { border: 1px solid var(--line); background: rgba(23,28,24,.96); }
+    .sidebar { padding: 18px 15px; position: sticky; top: 14px; }
+    .section-kicker { color: var(--green); font-size: 10px; text-transform: uppercase; }
+    .sidebar h2 { margin: 7px 0 13px; font: 15px var(--mono); text-transform: uppercase; }
+    .toc { display: grid; gap: 4px; }
+    .toc a { padding: 7px 8px; text-decoration: none; color: var(--muted); font: 11px var(--mono); border-left: 2px solid transparent; }
+    .toc a:hover { color: var(--text); border-left-color: var(--green); background: #202820; }
+    .side-note { margin-top: 22px; padding-top: 13px; border-top: 1px solid var(--line); color: #879184; font: 10px/1.6 var(--mono); }
+    main { display: grid; gap: 14px; min-width: 0; }
+    .content-card { padding: clamp(17px, 3vw, 26px); scroll-margin-top: 18px; }
+    .heading-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 15px; }
+    .heading-row h2 { margin: 0; font: 16px var(--mono); text-transform: uppercase; letter-spacing: -.02em; }
+    .number { color: #73816f; font: 12px var(--mono); }
+    p { margin: 9px 0; color: #c5ccc1; font-size: 14px; }
+    .callout { margin: 17px 0; padding: 13px 15px; border-left: 3px solid var(--green); background: #202820; color: #d5ddd0; font: 13px/1.65 var(--mono); }
+    .evidence-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 12px; margin-top: 15px; }
+    .evidence { border: 1px solid var(--line); background: #131814; padding: 10px; min-width: 0; }
+    .evidence img { display: block; width: 100%; aspect-ratio: 16/10; object-fit: cover; background: #252d26; filter: saturate(.65) contrast(1.05); }
+    .evidence figcaption { padding-top: 8px; color: var(--muted); font: 10px/1.5 var(--mono); }
+    .tag { display: inline-block; margin: 3px 5px 3px 0; padding: 3px 7px; border: 1px solid #58624f; color: #bdc9b5; font: 10px var(--mono); text-transform: uppercase; }
+    .tag.red { border-color: #794640; color: #d58a80; }
+    .tag.amber { border-color: #796846; color: #d2b77e; }
+    .finding { display: grid; grid-template-columns: 1fr auto; gap: 10px; padding: 11px 0; border-bottom: 1px dashed #354035; }
+    .finding:last-child { border-bottom: 0; }
+    .finding strong { display: block; color: #dce3d8; font: 12px var(--mono); }
+    .finding small { display: block; margin-top: 3px; color: var(--muted); font-size: 12px; }
+    .status { align-self: center; color: var(--amber); font: 10px var(--mono); text-transform: uppercase; white-space: nowrap; }
+    .verdict { border: 1px solid #596550; background: linear-gradient(135deg,#20291f,#171d18); padding: 20px; }
+    .verdict pre { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; color: #c3d0bc; font: 12px/1.8 var(--mono); }
+    .signature { margin-top: 24px; padding-top: 15px; border-top: 1px solid var(--line); color: var(--muted); font: 11px/1.7 var(--mono); }
+    .signature strong { color: var(--text); }
+    .footer { margin-top: 14px; padding: 14px; border: 1px solid var(--line); color: #829080; text-align: center; font-size: 10px; }
+    .print-btn { display: inline-block; margin-top: 12px; padding: 8px 12px; color: var(--text); background: #252f25; border: 1px solid #566151; font: 11px var(--mono); cursor: pointer; }
+    .print-btn:hover { background: #303d30; }
+    @media (max-width: 720px) {
+      .layout { grid-template-columns: 1fr; }
+      .sidebar { position: static; }
+      .toc { grid-template-columns: repeat(2,minmax(0,1fr)); }
+      .cover-top { align-items: center; }
+      .metadata { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 430px) {
+      .evidence-grid { grid-template-columns: 1fr; }
+      .metadata { grid-template-columns: 1fr; }
+      .stamp { font-size: 9px; }
+    }
+    @media print {
+      body { background: white; color: #111; }
+      .shell { width: 100%; margin: 0; }
+      .topbar, .cover, .classification, .sidebar, .content-card, .footer { background: white; color: #111; border-color: #777; }
+      .layout { display: block; }
+      .sidebar, .print-btn { display: none; }
+      p, .meta-value, .heading-row h2, .evidence figcaption, .verdict pre, .signature { color: #222; }
+      .cover::after { color: rgba(0,0,0,.04); }
+      .content-card { break-inside: avoid; margin-bottom: 10px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <div class="topbar">
+      <span>UNIDAD DE ANÁLISIS ESPECIAL // ARCHIVO INTERNO</span>
+      <span><span class="live-dot">●</span> SISTEMA OPERATIVO</span>
+    </div>
+
+    <header class="cover">
+      <div class="cover-top">
+        <div class="agency">[North Group Intelligence] / DIVISIÓN GRIS</div>
+        <div class="stamp">TOP SECRET<br> EYES ONLY</div>
+      </div>
+      <h1>Informe de análisis forense de por qué Caro es la mejor amiga del mundo</h1>
+      <div class="subtitle">DOSSIER DE INTELIGENCIA // INFORME ESPECIAL</div>
+      <div class="cover-rule"></div>
+      <div class="metadata">
+        <div><span class="meta-label">Número de expediente</span><span class="meta-value">CR-001-2026</span></div>
+        <div><span class="meta-label">Sujeto de análisis</span><span class="meta-value">CARO LOPEZ</span></div>
+        <div><span class="meta-label">Analista responsable</span><span class="meta-value">CHARLY</span></div>
+        <div><span class="meta-label">Estado del expediente</span><span class="meta-value">INVESTIGACIÓN CONCLUIDA</span></div>
+        <div><span class="meta-label">Fecha de emisión</span><span class="meta-value">[09 / 12 / 2026]</span></div>
+        <div><span class="meta-label">Clasificación</span><span class="meta-value">CONFIDENCIAL // PERSONAL</span></div>
+      </div>
+    </header>
+    <div class="classification">DOCUMENTO RESTRINGIDO — DIVULGACIÓN AUTORIZADA ÚNICAMENTE A LA PERSONA DESTINATARIA</div>
+
+    <div class="layout">
+      <aside class="sidebar">
+        <div class="section-kicker">Contenido del archivo</div>
+        <h2>Índice del expediente</h2>
+        <nav class="toc">
+          <a href="#resumen">01 // Resumen</a>
+          <a href="#antecedentes">02 // Antecedentes</a>
+          <a href="#evidencias">03 // Evidencias</a>
+          <a href="#hallazgos">04 // Hallazgos</a>
+          <a href="#perfil">05 // Perfil</a>
+          <a href="#dictamen">06 // Dictamen</a>
+        </nav>
+        <div class="side-note">
+          MANEJO DEL DOCUMENTO:<br>
+          No distribuir sin autorización del analista.<br><br>
+          REFERENCIA: CR-001<br>
+          COPIA: 01 DE 01
+        </div>
+      </aside>
+
+      <main>
+        <section class="content-card" id="resumen">
+          <div class="heading-row"><h2>Resumen ejecutivo</h2><span class="number">01 / 06</span></div>
+          <p> Durante los siguiente 4 meses se han detectado vunerabilidades en el sistema de SEGOP del analista y vunerabilidades de caracter emocional </p>
+          <div class="callout">OBJETIVO DE LA INVESTIGACIÓN: Determinar cómo el sujeto consiguió acceso no autorizado a los sistemas emocionales del analista, sin dejar rastros convencionales.</div>
+          <span class="tag red">CASO PRIORITARIO</span><span class="tag">ANÁLISIS INTERNO</span>
+        </section>
+
+        <section class="content-card" id="antecedentes">
+          <div class="heading-row"><h2>Antecedentes de la investigación</h2><span class="number">02 / 06</span></div>
+          <p>Presuntamente se empezo una conexion emocional con el sujeto y analista por Flag football e instituto escolar.</p>
+          <p> Cuando la apoye en interprepas y comprendi que esta amistad iba mas alla de  lo humano </p>
+        </section>
+
+        <section class="content-card" id="evidencias">
+          <div class="heading-row"><h2>Registro de evidencias</h2><span class="number">03 / 06</span></div>
+          <p>Se incorporan al expediente los siguientes elementos recopilados durante la investigación.</p>
+          <div class="evidence-grid">
+            <figure class="evidence">
+             
+        <section class="content-card" id="hallazgos">
+          <div class="heading-row"><h2>Análisis de hallazgos</h2><span class="number">04 / 06</span></div>
+          <div class="finding"><div><strong>HALLAZGO 01 // PERSONALIDAD</strong><small> Divertida, empatica, sensible, linda </small></div><span class="status">CONFIRMADO</span></div>
+          <div class="finding"><div><strong>HALLAZGO 02 // PASIÓN DEPORTIVA</strong><small>Su capacidad de no rendirse, su competitividad, su disciplina </small></div><span class="status">VERIFICADO</span></div>
+          <div class="finding"><div><strong>HALLAZGO 03 // EFECTO EN EL ANALISTA</strong><small> Una cantidad de dopamina y felicidad anormal </small></div><span class="status">CRÍTICO</span></div>
+          <div class="callout">HIPÓTESIS: La combinación de carisma, autenticidad y pasión deportiva habría superado todas las medidas de seguridad emocional conocidas.</div>
+        </section>
+
+        <section class="content-card" id="perfil">
+          <div class="heading-row"><h2>Perfil del sujeto</h2><span class="number">05 / 06</span></div>
+          <p><span class="meta-label">Identificador</span><strong>CARO</strong></p>
+          <p><span class="meta-label">Actividad principal</span> Flag football/ WR/ QB/ IMARC, Pumas </p>
+          <p><span class="meta-label">Características observadas</span> Su estatura, ojos, y cejas pobladas </p>
+          <p><span class="meta-label">Observación del analista</span> nahhh we me fui </p>
+        </section>
+
+        <section class="content-card" id="dictamen">
+          <div class="heading-row"><h2>Dictamen pericial y conclusión</h2><span class="number">06 / 06</span></div>
+          <p> Caro a marcado un antes y un despues en la vida social del analista, su forma de ser le alegra el dia, ve en sus ojos lindura y a una niña muy linda, anormalmente feliz y enojona, una persona que te alegra el dia con su presencia y tiene la capacidad de sacar una sonsria a cualquiera </p>
+          <div class="verdict">
+            <pre>INFORME FINAL // CR-001
+
+CAUSA IDENTIFICADA: CARO.
+INCIDENTE: VULNERACIÓN EMOCIONAL.
+DAÑOS: IRRELEVANTES FRENTE AL VALOR DE LA AMISTAD.
+POSIBILIDAD DE RECUPERACIÓN: NO APLICA.
+
+VEREDICTO:
+CULPABLE DE SER UNA PERSONA ÚNICA.
+
+ESTADO DEL CASO: CERRADO.
+</pre>
+          </div>
+          <div class="signature">
+            <strong> Charly </strong><br>
+            ANALISTA RESPONSABLE // DIVISIÓN GRIS<br>
+            <span style="color:var(--green)">Este expediente fue elaborado especialmente para Caro.</span>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <footer class="footer">
+      FIN DEL DOCUMENTO // CR-001-2026<br>
+      TODA COINCIDENCIA CON UNA INVESTIGACIÓN REAL ES COENCIDENCIA.
+      <br><button class="print-btn" onclick="window.print()">IMPRIMIR / GUARDAR COMO PDF</button>
+    </footer>
+  </div>
+</body>
+</html>
